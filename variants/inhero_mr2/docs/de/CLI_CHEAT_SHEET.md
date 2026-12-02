@@ -11,7 +11,7 @@ Siehe [FAQ.md](FAQ.md) für Erläuterungen der wichtigsten Parameter (`imax`, `f
 
 ## Setter (Konfiguration ändern)
 
-Ein Wechsel zu einer **anderen Akkuchemie**, auch nach oder von `none`, setzt die Akku- und Ladekonfiguration zurück: `imax` auf 200 mA, MPPT aus, `fmax` auf 0% und den Benutzer-JEITA-Override aus. Die Kapazität fällt auf den Chemie-Default (1500 mAh bei LiFePO4, sonst 2000 mAh) zurück und gilt nicht mehr als ausdrücklich gesetzt. Der SOC wird ungültig und bleibt bis zu einer neuen Referenz unbekannt. Ladespannung und Low-V-Schwellen folgen der neuen Chemie. Deshalb zuerst die Chemie, danach Kapazität und Ladeparameter setzen. Das erneute Setzen derselben Chemie und normale Neustarts erhalten gültige Einstellungen. LEDs, Aufstellhöhe und NTC-Kalibrierung bleiben erhalten.
+Ein Wechsel zu einem **anderen Akkuprofil**, auch zwischen `naion1s` und `naion1slt` oder zu oder von `none`, setzt die Akku- und Ladekonfiguration zurück: `imax` auf 200 mA, MPPT aus, `fmax` auf 0% und den Benutzer-JEITA-Override aus. Die Kapazität fällt auf den Chemie-Default (1500 mAh bei LiFePO4, sonst 2000 mAh) zurück und gilt nicht mehr als ausdrücklich gesetzt. Der SOC wird ungültig und bleibt bis zu einer neuen Referenz unbekannt. Ladespannung und Low-V-Schwellen folgen dem neuen Profil. Deshalb zuerst das Profil, danach Kapazität und Ladeparameter setzen. Das erneute Setzen desselben Profils und normale Neustarts erhalten gültige Einstellungen. LEDs, Aufstellhöhe und NTC-Kalibrierung bleiben erhalten.
 
 ```bash
 # Akkuchemie
@@ -19,6 +19,7 @@ set board.bat liion1s          # Li-ion 1S (3.7V nominal)
 set board.bat lifepo1s         # LiFePO4 1S (3.2V nominal)
 set board.bat lto2s            # LTO 2S (2x 2.3V nominal)
 set board.bat naion1s          # Na-ion 1S (3.1V nominal)
+set board.bat naion1slt        # Na-ion 1S, Ladeschluss 3,65 V; sonst wie naion1s
 set board.bat none             # Kein Akku / unbekannt (Laden deaktiviert)
 
 # Akkukapazität (100–100000 mAh)
@@ -139,7 +140,7 @@ get board.tccal                # NTC-Temperatur-Offset in °C (0.00 = default)
 
 | Befehl | Beschreibung |
 |---|---|
-| `get board.bat` | Akkutyp (`liion1s`, `lifepo1s`, `lto2s`, `naion1s`, `none`) |
+| `get board.bat` | Akkutyp (`liion1s`, `lifepo1s`, `lto2s`, `naion1s`, `naion1slt`, `none`) |
 | `get board.batcap` | Akkukapazität in mAh (set/default) |
 | `get board.imax` | Maximaler Ladestrom in mA |
 | `get board.fmax` | Frost-Ladeverhalten (`0%`/`20%`/`40%`/`100%`; `N/A` bei aktivem JEITA-Override) |
@@ -162,7 +163,7 @@ get board.tccal                # NTC-Temperatur-Offset in °C (0.00 = default)
 
 | Befehl | Wertebereich | Beschreibung |
 |---|---|---|
-| `set board.bat` | `liion1s` · `lifepo1s` · `lto2s` · `naion1s` · `none` | Andere Chemie setzt Akku-/Ladewerte auf Default; gleiche Chemie bleibt unverändert |
+| `set board.bat` | `liion1s` · `lifepo1s` · `lto2s` · `naion1s` · `naion1slt` · `none` | Anderes Profil setzt Akku-/Ladewerte auf Default; gleiches Profil bleibt unverändert |
 | `set board.batcap` | `100`–`100000` (mAh) | Akkukapazität setzen — zugleich Bezugsgröße für das `jeitaignore`-Gate |
 | `set board.imax` | `50`–`1500` (mA) | Max. Lade- und Vorladestrom für alle ladbaren Akkuchemien setzen — zugleich Gate-Größe für `jeitaignore` |
 | `set board.fmax` | `0%` · `20%` · `40%` · `100%` | Frost-Ladestromabsenkung (abgelehnt bei LTO/Na-ion und bei aktivem `jeitaignore`) |
@@ -195,7 +196,7 @@ set board.jeitaignore 1
 #  "jeitaignore set to 1"                              — angenommen, Override an
 #  "N/A, imax >=0,05C"                                 — abgewiesen, Strom zu hoch
 #  "N/A, batcap not set"                              — abgewiesen, Kapazität nicht gesetzt
-#  "Err: This chemistry runs without JEITA (always 1)" — lto2s / naion1s
+#  "Err: This chemistry runs without JEITA (always 1)" — lto2s / naion1s / naion1slt
 #  "Err: Set board.bat first"                          — keine Chemie gesetzt
 #  "Err: Use 1|0"                                     — ungültiges Argument
 #  "Err: Failed to store setting"                 — Speicherung oder Hardware-Anwendung fehlgeschlagen
@@ -205,7 +206,7 @@ set board.jeitaignore 0
 #  Wiederholtes 0 bei bereits ausgeschaltetem Override erhält einen neuen fmax.
 
 get board.jeitaignore
-#  "jeitaignore 1 (chemistry)"                         — lto2s / naion1s
+#  "jeitaignore 1 (chemistry)"                         — lto2s / naion1s / naion1slt
 #  "N/A"                                              — none
 #  "jeitaignore 1"                                    — akzeptierte Benutzereinstellung: ein
 #  "jeitaignore 0"                                    — akzeptierte Benutzereinstellung: aus

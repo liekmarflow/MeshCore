@@ -39,13 +39,13 @@
 
 Choosing the right battery chemistry is one of the most impactful decisions when deploying an Inhero MR2 repeater. It affects battery life, cold-weather reliability, service life, safety, and total cost of ownership. This guide provides the information needed to make an informed choice.
 
-The Inhero MR2 supports **four battery chemistries**, each with distinct characteristics. There is no single "best" chemistry — the right choice depends on your deployment conditions.
+The Inhero MR2 supports **four battery chemistries with five profiles**, each chemistry with distinct characteristics. There is no single "best" chemistry — the right choice depends on your deployment conditions.
 
 ---
 
 ## 1. Chemistry Overview
 
-A change to a **different battery chemistry**, including to or from `none`, resets the battery and charging configuration: `imax` to 200 mA, MPPT off, `fmax` to 0%, and the user JEITA override off. Capacity returns to the chemistry default (1500 mAh for LiFePO4, otherwise 2000 mAh) and is no longer marked as explicitly set. SOC becomes unknown until a new reference is established. Charge voltage and low-voltage thresholds follow the new chemistry. Set chemistry first, then capacity and charging parameters. Re-selecting the same chemistry and normal reboots preserve valid settings. LEDs, installation altitude and NTC calibration are retained.
+A change to a **different battery profile**, including between `naion1s` and `naion1slt` or to or from `none`, resets the battery and charging configuration: `imax` to 200 mA, MPPT off, `fmax` to 0%, and the user JEITA override off. Capacity returns to the chemistry default (1500 mAh for LiFePO4, otherwise 2000 mAh) and is no longer marked as explicitly set. SOC becomes unknown until a new reference is established. Charge voltage and low-voltage thresholds follow the new profile. Set the profile first, then capacity and charging parameters. Re-selecting the same profile and normal reboots preserve valid settings. LEDs, installation altitude and NTC calibration are retained.
 
 ### Li-ion (NMC/NCA, 1S)
 
@@ -145,10 +145,12 @@ Sodium-ion technology — the sustainable alternative using abundant, non-critic
 - Market still maturing — quality variation between manufacturers
 
 **Inhero MR2 specifics:**
-- Charge voltage: **3.9 V**
+- Charge voltage: **3.9 V** with `naion1s` or **3.65 V** with `naion1slt`. All other profile values are identical; select with `set board.bat <profile>`.
 - **No JEITA supervision** (`needs_jeita = false`) — the charger's temperature guard is off for this chemistry, so no NTC is required for charging. The board therefore enforces no lower charge temperature for Na-ion; choose a cell whose datasheet covers the coldest charging temperature at the site (see [Na-ion Cells](#na-ion-cells))
 - An NTC is optional. A fitted one is read and reported like on any other chemistry; at 3.1 V nominal much of the discharge sits below the 3200 mV sensing bar, so on battery alone the reading is often `N/A` (see [Battery Temperature Sensing](#battery-temperature-sensing)). Without one, the temperature for SOC derating comes from the **BME280** on the board
 - `set board.fmax` has no effect (shown as "N/A"), and `set board.jeitaignore` is refused with `Err: This chemistry runs without JEITA (always 1)`
+
+**Downgrading firmware:** Older firmware without `naion1slt` does not recognize the saved profile and falls back to `none`, with charging disabled. After a downgrade, explicitly select a profile supported by that firmware whose charge voltage and other settings match the connected cell. Reapply capacity and charging settings after selecting the profile.
 
 ---
 
@@ -167,7 +169,7 @@ Sodium-ion technology — the sustainable alternative using abundant, non-critic
 | **Battery temperature reported?** | With NTC | With NTC² | With NTC | With NTC² |
 | **JEITA** | Active | Active | Not needed (`needs_jeita = false`) | Off (`needs_jeita = false`) |
 | **Charge in frost?** | No (blocked <−2 °C)¹ | No (blocked <−2 °C)¹ | Yes | Cell-dependent³ |
-| **Charge voltage** | 4.1 V | 3.5 V | 5.4 V (2S) | 3.9 V |
+| **Charge voltage** | 4.1 V | 3.5 V | 5.4 V (2S) | 3.9 V (`naion1s`) / 3.65 V (`naion1slt`) |
 | **Low-V sleep** | 3100 mV | 2700 mV | 3900 mV | 2500 mV |
 | **Low-V wake** | 3300 mV | 2900 mV | 4100 mV | 2700 mV |
 | **Nominal voltage** | 3.7 V | 3.2 V | 4.6 V | 3.1 V |
@@ -209,7 +211,7 @@ From best to worst cold-weather performance:
 | **LTO** | Yes — charges at any temperature | No JEITA supervision (`needs_jeita = false`) |
 | **Na-ion** | Not blocked by the board — the cell datasheet sets the limit (0 °C, −10 °C or −20 °C depending on the manufacturer) | No JEITA supervision (`needs_jeita = false`); the temperature window is the operator's cell choice |
 
-For Li-ion and LiFePO4, charging in the **T-Cool range** (+3 °C to −2 °C with the Inhero voltage divider) is blocked by default and can be set to a reduced rate via `set board.fmax` (20%, 40% or 100%). `fmax` acts in this band only — below −2 °C (T-Cold) the hardware block stands regardless of `fmax`, and only `board.jeitaignore` lifts it. Changing chemistry resets the battery and charging settings; selecting the same chemistry preserves them. [FAQ #6](FAQ.md#6-what-is-frost-charging-and-how-do-fmax-and-jeitaignore-work-together) shows the two settings side by side.
+For Li-ion and LiFePO4, charging in the **T-Cool range** (+3 °C to −2 °C with the Inhero voltage divider) is blocked by default and can be set to a reduced rate via `set board.fmax` (20%, 40% or 100%). `fmax` acts in this band only — below −2 °C (T-Cold) the hardware block stands regardless of `fmax`, and only `board.jeitaignore` lifts it. Changing profiles resets the battery and charging settings; selecting the same profile preserves them. [FAQ #6](FAQ.md#6-what-is-frost-charging-and-how-do-fmax-and-jeitaignore-work-together) shows the two settings side by side.
 
 **Why is frost charging dangerous for Li-ion and LiFePO4?** At low temperatures, lithium ions cannot intercalate properly into the graphite anode. Instead, they deposit as metallic lithium on the anode surface ("lithium plating"). This permanently reduces capacity and can create internal short circuits — a safety hazard.
 

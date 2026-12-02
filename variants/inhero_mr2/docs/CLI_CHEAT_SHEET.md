@@ -17,6 +17,7 @@ set board.bat liion1s          # Li-ion 1S (3.7V nominal)
 set board.bat lifepo1s         # LiFePO4 1S (3.2V nominal)
 set board.bat lto2s            # LTO 2S (2x 2.3V nominal)
 set board.bat naion1s          # Na-ion 1S (3.1V nominal)
+set board.bat naion1slt        # Na-ion 1S, 3.65 V charge voltage; otherwise as naion1s
 set board.bat none             # No battery / unknown (charging disabled)
 
 # Battery capacity (100–100000 mAh)
@@ -137,7 +138,7 @@ get board.tccal                # NTC temperature offset in °C (0.00 = default)
 
 | Command | Description |
 |---|---|
-| `get board.bat` | Battery type (`liion1s`, `lifepo1s`, `lto2s`, `naion1s`, `none`) |
+| `get board.bat` | Battery type (`liion1s`, `lifepo1s`, `lto2s`, `naion1s`, `naion1slt`, `none`) |
 | `get board.batcap` | Battery capacity in mAh (set/default) |
 | `get board.imax` | Maximum charge current in mA |
 | `get board.fmax` | Frost charge behavior (`0%`/`20%`/`40%`/`100%`; `N/A` while the JEITA override is active) |
@@ -158,11 +159,11 @@ get board.tccal                # NTC temperature offset in °C (0.00 = default)
 
 ## Setter Quick Reference
 
-A change to a **different battery chemistry**, including to or from `none`, resets the battery and charging configuration: `imax` to 200 mA, MPPT off, `fmax` to 0%, and the user JEITA override off. Capacity returns to the chemistry default (1500 mAh for LiFePO4, otherwise 2000 mAh) and is no longer marked as explicitly set. SOC becomes unknown until a new reference is established. Charge voltage and low-voltage thresholds follow the new chemistry. Set chemistry first, then capacity and charging parameters. Re-selecting the same chemistry and normal reboots preserve valid settings. LEDs, installation altitude and NTC calibration are retained.
+A change to a **different battery profile**, including between `naion1s` and `naion1slt` or to or from `none`, resets the battery and charging configuration: `imax` to 200 mA, MPPT off, `fmax` to 0%, and the user JEITA override off. Capacity returns to the chemistry default (1500 mAh for LiFePO4, otherwise 2000 mAh) and is no longer marked as explicitly set. SOC becomes unknown until a new reference is established. Charge voltage and low-voltage thresholds follow the new profile. Set the profile first, then capacity and charging parameters. Re-selecting the same profile and normal reboots preserve valid settings. LEDs, installation altitude and NTC calibration are retained.
 
 | Command | Range | Description |
 |---|---|---|
-| `set board.bat` | `liion1s` · `lifepo1s` · `lto2s` · `naion1s` · `none` | Different chemistry resets battery/charging settings; same chemistry is unchanged |
+| `set board.bat` | `liion1s` · `lifepo1s` · `lto2s` · `naion1s` · `naion1slt` · `none` | Different profile resets battery/charging settings; same profile is unchanged |
 | `set board.batcap` | `100`–`100000` (mAh) | Set battery capacity — also the reference for the `jeitaignore` gate |
 | `set board.imax` | `50`–`1500` (mA) | Set max charge current and precharge current for every charging chemistry — also the `jeitaignore` gate quantity |
 | `set board.fmax` | `0%` · `20%` · `40%` · `100%` | Frost charge reduction (refused on LTO/Na-ion and while `jeitaignore` is on) |
@@ -195,7 +196,7 @@ set board.jeitaignore 1
 #  "jeitaignore set to 1"                              — accepted, override on
 #  "N/A, imax >=0,05C"                                 — rejected, current too high
 #  "N/A, batcap not set"                              — rejected, capacity not explicit
-#  "Err: This chemistry runs without JEITA (always 1)" — lto2s / naion1s
+#  "Err: This chemistry runs without JEITA (always 1)" — lto2s / naion1s / naion1slt
 #  "Err: Set board.bat first"                          — no chemistry set
 #  "Err: Use 1|0"                                     — invalid argument
 #  "Err: Failed to store setting"                 — storage or hardware setup failed
@@ -205,7 +206,7 @@ set board.jeitaignore 0
 #  Repeating 0 while already off leaves a newly configured fmax unchanged.
 
 get board.jeitaignore
-#  "jeitaignore 1 (chemistry)"                         — lto2s / naion1s
+#  "jeitaignore 1 (chemistry)"                         — lto2s / naion1s / naion1slt
 #  "N/A"                                              — none
 #  "jeitaignore 1"                                    — accepted user setting: on
 #  "jeitaignore 0"                                    — accepted user setting: off

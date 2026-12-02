@@ -58,7 +58,7 @@ Kurzempfehlung: **LiFePO4** für die meisten Indoor-/gemäßigten Setups, **LTO*
 
 → **Setup:** [QUICK_START.md — Schritt 6](QUICK_START.md#6-akkuchemie-setzen) | [CLI_CHEAT_SHEET.md — Schnellstart-Rezepte](CLI_CHEAT_SHEET.md#schnellstart-rezepte)
 
-Ein Wechsel zu einer **anderen Akkuchemie**, auch nach oder von `none`, setzt die Akku- und Ladekonfiguration zurück: `imax` auf 200 mA, MPPT aus, `fmax` auf 0% und den Benutzer-JEITA-Override aus. Die Kapazität fällt auf den Chemie-Default (1500 mAh bei LiFePO4, sonst 2000 mAh) zurück und gilt nicht mehr als ausdrücklich gesetzt. Der SOC wird ungültig und bleibt bis zu einer neuen Referenz unbekannt. Ladespannung und Low-V-Schwellen folgen der neuen Chemie. Deshalb zuerst die Chemie, danach Kapazität und Ladeparameter setzen. Das erneute Setzen derselben Chemie und normale Neustarts erhalten gültige Einstellungen. LEDs, Aufstellhöhe und NTC-Kalibrierung bleiben erhalten.
+Ein Wechsel zu einem **anderen Akkuprofil**, auch zwischen `naion1s` und `naion1slt` oder zu oder von `none`, setzt die Akku- und Ladekonfiguration zurück: `imax` auf 200 mA, MPPT aus, `fmax` auf 0% und den Benutzer-JEITA-Override aus. Die Kapazität fällt auf den Chemie-Default (1500 mAh bei LiFePO4, sonst 2000 mAh) zurück und gilt nicht mehr als ausdrücklich gesetzt. Der SOC wird ungültig und bleibt bis zu einer neuen Referenz unbekannt. Ladespannung und Low-V-Schwellen folgen dem neuen Profil. Deshalb zuerst das Profil, danach Kapazität und Ladeparameter setzen. Das erneute Setzen desselben Profils und normale Neustarts erhalten gültige Einstellungen. LEDs, Aufstellhöhe und NTC-Kalibrierung bleiben erhalten.
 
 ---
 

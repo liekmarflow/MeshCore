@@ -518,7 +518,7 @@ Die Kapazität wird wie bisher mit einer Nachkommastelle (mAh) gespeichert. Das 
 
 Ein gültig eingeschalteter Override bleibt bei normalen Neustarts und Firmware-Updates erhalten. Beim Start gilt die Hardware-Temperaturüberwachung, bis die Konfiguration angewendet ist. Altkonfigurationen werden bereinigt: Ungültige oder für die Chemie unzulässige Benutzer-Overrides werden gelöscht; ein alter, vom eingeschalteten Override verdeckter Frostwert fällt auf 0%. Es bleibt kein inaktiver Wunsch für eine spätere Aktivierung gespeichert.
 
-Ein Wechsel zu einer **anderen Akkuchemie**, auch nach oder von `none`, setzt die Akku- und Ladekonfiguration zurück: `imax` auf 200 mA, MPPT aus, `fmax` auf 0% und den Benutzer-JEITA-Override aus. Die Kapazität fällt auf den Chemie-Default (1500 mAh bei LiFePO4, sonst 2000 mAh) zurück und gilt nicht mehr als ausdrücklich gesetzt. Der SOC wird ungültig und bleibt bis zu einer neuen Referenz unbekannt. Ladespannung und Low-V-Schwellen folgen der neuen Chemie. Deshalb zuerst die Chemie, danach Kapazität und Ladeparameter setzen. Das erneute Setzen derselben Chemie und normale Neustarts erhalten gültige Einstellungen. LEDs, Aufstellhöhe und NTC-Kalibrierung bleiben erhalten.
+Ein Wechsel zu einem **anderen Akkuprofil**, auch zwischen `naion1s` und `naion1slt` oder zu oder von `none`, setzt die Akku- und Ladekonfiguration zurück: `imax` auf 200 mA, MPPT aus, `fmax` auf 0% und den Benutzer-JEITA-Override aus. Die Kapazität fällt auf den Chemie-Default (1500 mAh bei LiFePO4, sonst 2000 mAh) zurück und gilt nicht mehr als ausdrücklich gesetzt. Der SOC wird ungültig und bleibt bis zu einer neuen Referenz unbekannt. Ladespannung und Low-V-Schwellen folgen dem neuen Profil. Deshalb zuerst das Profil, danach Kapazität und Ladeparameter setzen. Das erneute Setzen desselben Profils und normale Neustarts erhalten gültige Einstellungen. LEDs, Aufstellhöhe und NTC-Kalibrierung bleiben erhalten.
 
 
 
@@ -971,7 +971,7 @@ Die INA228-Kalibrierung (SHUNT_CAL aus CURRENT_LSB und dem 100mΩ-Shunt) wird be
 ### Getter
 ```bash
 board.bat       # Akkutyp abfragen
-                # Ausgabe: liion1s | lifepo1s | lto2s | naion1s | none
+                # Ausgabe: liion1s | lifepo1s | lto2s | naion1s | naion1slt | none
 
 board.fmax      # Frost-Ladeverhalten abfragen
                 # Ausgabe: 0% | 20% | 40% | 100%
@@ -1008,7 +1008,7 @@ board.conf      # Alle Konfigurationswerte
                 # Beispiel: B:liion1s F:0% M:1 I:500mA Vco:4.10 V0:3.30
                 # F: zeigt N/A, solange der JEITA-Override aktiv ist;
                 # " J:1" wird nur bei einer needs_jeita-Chemie mit aktivem
-                # Benutzer-Override angehängt (nie bei lto2s/naion1s, nie bei none)
+                # Benutzer-Override angehängt (nie bei lto2s/naion1s/naion1slt, nie bei none)
                 # Beispiel: B:liion1s F:N/A M:1 I:400mA Vco:4.10 V0:3.30 J:1
 
 board.tccal     # NTC-Temperatur-Kalibrieroffset
@@ -1022,7 +1022,7 @@ board.batcap    # Akkukapazität
 
 board.jeitaignore  # Zustand des JEITA-Overrides
                    # Ausgabe: N/A                        ← keine Chemie gesetzt (none)
-                   # Ausgabe: jeitaignore 1 (chemistry)  ← lto2s | naion1s
+                   # Ausgabe: jeitaignore 1 (chemistry)  ← lto2s | naion1s | naion1slt
                    # Ausgabe: jeitaignore 1              ← akzeptierte Benutzereinstellung: ein
                    # Ausgabe: jeitaignore 0              ← Benutzer-Override aus
 ```
@@ -1032,13 +1032,13 @@ Unbekannter Getter → `Err: bat|fmax|imax|mppt|telem|stats|cinfo|conf|tccal|led
 ### Setter
 ```bash
 set board.bat <type>        # Akkuchemie setzen
-                            # Optionen: liion1s | lifepo1s | lto2s | naion1s | none
+                            # Optionen: liion1s | lifepo1s | lto2s | naion1s | naion1slt | none
 
 set board.fmax <wert>       # Frost-Ladestromabsenkung setzen
                             # Optionen: 0% | 20% | 40% | 100%
                             # Begrenzt Ladestrom im T-Cool-Bereich (ca. -2 °C bis +3 °C, siehe JEITA-Tabelle im README)
                             # Err: Set board.bat first                                  ← none
-                            # Err: Fmax setting N/A for this chemistry (JEITA disabled)  ← lto2s | naion1s
+                            # Err: Fmax setting N/A for this chemistry (JEITA disabled)  ← lto2s | naion1s | naion1slt
                             # Err: Fmax N/A while jeitaignore is on                      ← Benutzer-Override aktiv
                             # Keine der drei Abweisungen speichert etwas.
 

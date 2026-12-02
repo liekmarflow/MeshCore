@@ -259,7 +259,7 @@ Siehe auch [FAQ #16 — „3.3V off“-Schalter](FAQ.md#16-was-macht-der-schalte
 | **Li-ion 1S** | 3,7 V | 4,1 V | 3100 mV | 3300 mV | 200 mV |
 | **LiFePO4 1S** | 3,2 V | 3,5 V | 2700 mV | 2900 mV | 200 mV |
 | **LTO 2S** | 4,6 V (2× 2,3 V) | 5,4 V | 3900 mV | 4100 mV | 200 mV |
-| **Na-ion 1S** | 3,1 V | 3,9 V | 2500 mV | 2700 mV | 200 mV |
+| **Na-ion 1S** | 3,1 V | 3,9 V (`naion1s`) / 3,65 V (`naion1slt`) | 2500 mV | 2700 mV | 200 mV |
 | **none** | — | — | — | — | — |
 
 > **Die richtige Chemie wählen:** Siehe [BATTERY_GUIDE.md](BATTERY_GUIDE.md) für einen detaillierten Vergleich von Vor-/Nachteilen und Einsatzempfehlungen. Eine Kurzübersicht gibt es auch in [FAQ #1](FAQ.md#1-welche-akkuchemie-soll-ich-einsetzen).

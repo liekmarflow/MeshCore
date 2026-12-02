@@ -39,10 +39,11 @@ This guide walks you through commissioning and the most important CLI commands.
   - or set board.bat lifepo1s
   - or set board.bat lto2s
   - or set board.bat naion1s
+  - or set board.bat naion1slt
 - Defines charge parameters and low-voltage thresholds.
 - → [FAQ #1](FAQ.md#1-which-battery-chemistry-should-i-choose) | [BATTERY_GUIDE.md](BATTERY_GUIDE.md) — Which battery chemistry should I choose?
 
-A change to a **different battery chemistry**, including to or from `none`, resets the battery and charging configuration: `imax` to 200 mA, MPPT off, `fmax` to 0%, and the user JEITA override off. Capacity returns to the chemistry default (1500 mAh for LiFePO4, otherwise 2000 mAh) and is no longer marked as explicitly set. SOC becomes unknown until a new reference is established. Charge voltage and low-voltage thresholds follow the new chemistry. Set chemistry first, then capacity and charging parameters. Re-selecting the same chemistry and normal reboots preserve valid settings. LEDs, installation altitude and NTC calibration are retained.
+A change to a **different battery profile**, including between `naion1s` and `naion1slt` or to or from `none`, resets the battery and charging configuration: `imax` to 200 mA, MPPT off, `fmax` to 0%, and the user JEITA override off. Capacity returns to the chemistry default (1500 mAh for LiFePO4, otherwise 2000 mAh) and is no longer marked as explicitly set. SOC becomes unknown until a new reference is established. Charge voltage and low-voltage thresholds follow the new profile. Set the profile first, then capacity and charging parameters. Re-selecting the same profile and normal reboots preserve valid settings. LEDs, installation altitude and NTC calibration are retained.
 
 ## 7) Set Battery Capacity
 - Command: set board.batcap <mAh>
@@ -145,6 +146,9 @@ set board.imax 780       # max charge current — 3 W panel ÷ 4.6 V nominal bat
 ```
 
 ### Na-ion 1S (3.1V nominal)
+
+For the `naion1slt` profile, replace the first command below with `set board.bat naion1slt`. It differs from `naion1s` only in charge voltage: 3.65 V instead of 3.9 V. All other values are identical.
+
 ```bash
 set board.bat naion1s    # chemistry: 1S Na-ion (sets charge profile + low-V thresholds)
 set board.batcap 10000   # pack capacity — for the SOC calculation
@@ -217,7 +221,7 @@ get board.conf
 ```
 
 ## Getter Quick Reference (all relevant board getters)
-- `get board.bat` - Current battery type (liion1s, lifepo1s, lto2s, naion1s, none).
+- `get board.bat` - Current battery type (liion1s, lifepo1s, lto2s, naion1s, naion1slt, none).
 - `get board.fmax` - Current frost charge behavior (0%/20%/40%/100%; N/A whenever the JEITA override is active).
 - `get board.imax` - Maximum charge current in mA.
 - `get board.mppt` - MPPT status (0/1).

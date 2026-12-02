@@ -524,7 +524,7 @@ Capacity retains the existing storage precision of one decimal place (mAh). The 
 
 A valid enabled override survives normal reboots and firmware updates. At startup, the hardware temperature guard remains in charge until the configuration is applied. Legacy settings are normalized: invalid or inapplicable user overrides are cleared, and an old frost setting hidden by an enabled override is reset to 0%. No dormant request is kept for later activation.
 
-A change to a **different battery chemistry**, including to or from `none`, resets the battery and charging configuration: `imax` to 200 mA, MPPT off, `fmax` to 0%, and the user JEITA override off. Capacity returns to the chemistry default (1500 mAh for LiFePO4, otherwise 2000 mAh) and is no longer marked as explicitly set. SOC becomes unknown until a new reference is established. Charge voltage and low-voltage thresholds follow the new chemistry. Set chemistry first, then capacity and charging parameters. Re-selecting the same chemistry and normal reboots preserve valid settings. LEDs, installation altitude and NTC calibration are retained.
+A change to a **different battery profile**, including between `naion1s` and `naion1slt` or to or from `none`, resets the battery and charging configuration: `imax` to 200 mA, MPPT off, `fmax` to 0%, and the user JEITA override off. Capacity returns to the chemistry default (1500 mAh for LiFePO4, otherwise 2000 mAh) and is no longer marked as explicitly set. SOC becomes unknown until a new reference is established. Charge voltage and low-voltage thresholds follow the new profile. Set the profile first, then capacity and charging parameters. Re-selecting the same profile and normal reboots preserve valid settings. LEDs, installation altitude and NTC calibration are retained.
 
 
 
@@ -976,7 +976,7 @@ The INA228 calibration (SHUNT_CAL derived from CURRENT_LSB and the 100mΩ shunt)
 ### Getters
 ```bash
 board.bat       # Query battery type
-                # Output: liion1s | lifepo1s | lto2s | naion1s | none
+                # Output: liion1s | lifepo1s | lto2s | naion1s | naion1slt | none
 
 board.fmax      # Query frost charge behavior
                 # Output: 0% | 20% | 40% | 100%
@@ -1013,7 +1013,7 @@ board.conf      # All configuration values
                 # Example: B:liion1s F:0% M:1 I:500mA Vco:4.10 V0:3.30
                 # F: reads N/A while the JEITA override is active;
                 # " J:1" is appended only for a needs_jeita chemistry with the
-                # user override on (never for lto2s/naion1s, never for none)
+                # user override on (never for lto2s/naion1s/naion1slt, never for none)
                 # Example: B:liion1s F:N/A M:1 I:400mA Vco:4.10 V0:3.30 J:1
 
 board.tccal     # NTC temperature calibration offset
@@ -1027,7 +1027,7 @@ board.batcap    # Battery capacity
 
 board.jeitaignore  # JEITA override state
                    # Output: N/A                        ← no chemistry set (none)
-                   # Output: jeitaignore 1 (chemistry)  ← lto2s | naion1s
+                   # Output: jeitaignore 1 (chemistry)  ← lto2s | naion1s | naion1slt
                    # Output: jeitaignore 1              ← accepted user setting: on
                    # Output: jeitaignore 0              ← user override off
 ```
@@ -1037,13 +1037,13 @@ Unknown getter → `Err: bat|fmax|imax|mppt|telem|stats|cinfo|conf|tccal|leds|ba
 ### Setters
 ```bash
 set board.bat <type>        # Set battery chemistry
-                            # Options: liion1s | lifepo1s | lto2s | naion1s | none
+                            # Options: liion1s | lifepo1s | lto2s | naion1s | naion1slt | none
 
 set board.fmax <value>      # Set frost charge current reduction
                             # Options: 0% | 20% | 40% | 100%
                             # Limits charge current in T-Cool range (approx. -2 °C to +3 °C, see JEITA table in README)
                             # Err: Set board.bat first                                  ← none
-                            # Err: Fmax setting N/A for this chemistry (JEITA disabled)  ← lto2s | naion1s
+                            # Err: Fmax setting N/A for this chemistry (JEITA disabled)  ← lto2s | naion1s | naion1slt
                             # Err: Fmax N/A while jeitaignore is on                      ← user override active
                             # None of the three refusals stores anything.
 

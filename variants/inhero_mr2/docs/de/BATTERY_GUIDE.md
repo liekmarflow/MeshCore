@@ -39,13 +39,13 @@
 
 Die Wahl der richtigen Akkuchemie ist eine der folgenreichsten Entscheidungen beim Deployment eines Inhero MR2 Repeaters. Sie beeinflusst die Akkulaufzeit, Kältezuverlässigkeit, Lebensdauer, Sicherheit und Gesamtbetriebskosten. Dieser Ratgeber liefert die Informationen für eine fundierte Entscheidung.
 
-Das Inhero MR2 unterstützt **vier Akkuchemien**, jede mit eigenen Stärken. Es gibt keine „beste" Chemie — die richtige Wahl hängt von den Einsatzbedingungen ab.
+Das Inhero MR2 unterstützt **vier Akkuchemien mit fünf Profilen**, jede Chemie mit eigenen Stärken. Es gibt keine „beste" Chemie — die richtige Wahl hängt von den Einsatzbedingungen ab.
 
 ---
 
 ## 1. Chemie-Übersicht
 
-Ein Wechsel zu einer **anderen Akkuchemie**, auch nach oder von `none`, setzt die Akku- und Ladekonfiguration zurück: `imax` auf 200 mA, MPPT aus, `fmax` auf 0% und den Benutzer-JEITA-Override aus. Die Kapazität fällt auf den Chemie-Default (1500 mAh bei LiFePO4, sonst 2000 mAh) zurück und gilt nicht mehr als ausdrücklich gesetzt. Der SOC wird ungültig und bleibt bis zu einer neuen Referenz unbekannt. Ladespannung und Low-V-Schwellen folgen der neuen Chemie. Deshalb zuerst die Chemie, danach Kapazität und Ladeparameter setzen. Das erneute Setzen derselben Chemie und normale Neustarts erhalten gültige Einstellungen. LEDs, Aufstellhöhe und NTC-Kalibrierung bleiben erhalten.
+Ein Wechsel zu einem **anderen Akkuprofil**, auch zwischen `naion1s` und `naion1slt` oder zu oder von `none`, setzt die Akku- und Ladekonfiguration zurück: `imax` auf 200 mA, MPPT aus, `fmax` auf 0% und den Benutzer-JEITA-Override aus. Die Kapazität fällt auf den Chemie-Default (1500 mAh bei LiFePO4, sonst 2000 mAh) zurück und gilt nicht mehr als ausdrücklich gesetzt. Der SOC wird ungültig und bleibt bis zu einer neuen Referenz unbekannt. Ladespannung und Low-V-Schwellen folgen dem neuen Profil. Deshalb zuerst das Profil, danach Kapazität und Ladeparameter setzen. Das erneute Setzen desselben Profils und normale Neustarts erhalten gültige Einstellungen. LEDs, Aufstellhöhe und NTC-Kalibrierung bleiben erhalten.
 
 ### Li-ion (NMC/NCA, 1S)
 
@@ -145,10 +145,12 @@ Natrium-Ionen-Technologie — die nachhaltige Alternative mit abundanten, nicht-
 - Markt reift noch — Qualitätsvariation zwischen Herstellern
 
 **Inhero MR2 Besonderheiten:**
-- Ladeschlussspannung: **3,9 V**
+- Ladeschlussspannung: **3,9 V** mit `naion1s` oder **3,65 V** mit `naion1slt`. Alle anderen Profilwerte sind identisch; Auswahl mit `set board.bat <Profil>`.
 - **Keine JEITA-Überwachung** (`needs_jeita = false`) — die Temperaturüberwachung des Ladereglers ist für diese Chemie abgeschaltet, ein NTC ist zum Laden nicht erforderlich. Das Board setzt für Na-ion also keine untere Ladetemperatur durch; die Zelle muss laut Datenblatt die kälteste Ladetemperatur am Standort abdecken (siehe [Na-ion-Zellen](#na-ion-zellen))
 - Ein NTC ist optional. Ein bestückter NTC wird wie bei jeder anderen Chemie ausgelesen und gemeldet; bei 3,1 V nominal liegen weite Teile der Entladung unter der 3200-mV-Grenze der Erfassung, im reinen Akkubetrieb meldet die Messung dort also `N/A` (siehe [Akkutemperatur-Erfassung](#akkutemperatur-erfassung)). Ohne NTC kommt die Temperatur für das SOC-Derating vom **BME280** auf dem Board
 - `set board.fmax` hat keine Wirkung (zeigt „N/A"), und `set board.jeitaignore` wird abgelehnt mit `Err: This chemistry runs without JEITA (always 1)`
+
+**Firmware-Downgrade:** Ältere Firmware ohne `naion1slt` erkennt das gespeicherte Profil nicht und fällt auf `none` zurück; das Laden ist dann deaktiviert. Nach einem Downgrade ausdrücklich ein von dieser Firmware unterstütztes Profil wählen, dessen Ladeschlussspannung und übrige Einstellungen zur angeschlossenen Zelle passen. Anschließend Kapazität und Ladeparameter erneut setzen.
 
 ---
 
@@ -167,7 +169,7 @@ Natrium-Ionen-Technologie — die nachhaltige Alternative mit abundanten, nicht-
 | **Akkutemperatur gemeldet?** | Mit NTC | Mit NTC² | Mit NTC | Mit NTC² |
 | **JEITA** | Aktiv | Aktiv | Nicht nötig (`needs_jeita = false`) | Aus (`needs_jeita = false`) |
 | **Laden bei Frost?** | Nein (gesperrt <−2 °C)¹ | Nein (gesperrt <−2 °C)¹ | Ja | Zellabhängig³ |
-| **Ladeschlussspannung** | 4,1 V | 3,5 V | 5,4 V (2S) | 3,9 V |
+| **Ladeschlussspannung** | 4,1 V | 3,5 V | 5,4 V (2S) | 3,9 V (`naion1s`) / 3,65 V (`naion1slt`) |
 | **Low-V Sleep** | 3100 mV | 2700 mV | 3900 mV | 2500 mV |
 | **Low-V Wake** | 3300 mV | 2900 mV | 4100 mV | 2700 mV |
 | **Nennspannung** | 3,7 V | 3,2 V | 4,6 V | 3,1 V |
@@ -209,7 +211,7 @@ Von bester zu schlechtester Kälteperformance:
 | **LTO** | Ja — lädt bei jeder Temperatur | Keine JEITA-Überwachung (`needs_jeita = false`) |
 | **Na-ion** | Vom Board nicht gesperrt — die Grenze setzt das Zell-Datenblatt (je nach Hersteller 0 °C, −10 °C oder −20 °C) | Keine JEITA-Überwachung (`needs_jeita = false`); das Temperaturfenster ist die Zellwahl des Betreibers |
 
-Für Li-ion und LiFePO4 ist die Ladung im **T-Cool-Bereich** (+3 °C bis −2 °C mit Inhero-Spannungsteiler) standardmäßig gesperrt und kann über `set board.fmax` (20%, 40% oder 100%) auf eine reduzierte Rate gesetzt werden. `fmax` wirkt nur in diesem Band — unterhalb von −2 °C (T-Cold) bleibt die Hardware-Sperre unabhängig von `fmax` bestehen, und nur `board.jeitaignore` hebt sie auf. Ein tatsächlicher Chemiewechsel setzt Akku- und Ladewerte zurück; dieselbe Chemie erneut zu setzen erhält sie. [FAQ #6](FAQ.md#6-was-ist-frostladen-und-wie-wirken-fmax-und-jeitaignore-zusammen) stellt beide Einstellungen nebeneinander.
+Für Li-ion und LiFePO4 ist die Ladung im **T-Cool-Bereich** (+3 °C bis −2 °C mit Inhero-Spannungsteiler) standardmäßig gesperrt und kann über `set board.fmax` (20%, 40% oder 100%) auf eine reduzierte Rate gesetzt werden. `fmax` wirkt nur in diesem Band — unterhalb von −2 °C (T-Cold) bleibt die Hardware-Sperre unabhängig von `fmax` bestehen, und nur `board.jeitaignore` hebt sie auf. Ein tatsächlicher Profilwechsel setzt Akku- und Ladewerte zurück; dasselbe Profil erneut zu setzen erhält sie. [FAQ #6](FAQ.md#6-was-ist-frostladen-und-wie-wirken-fmax-und-jeitaignore-zusammen) stellt beide Einstellungen nebeneinander.
 
 **Warum ist Frostladen bei Li-ion und LiFePO4 gefährlich?** Bei niedrigen Temperaturen können Lithium-Ionen nicht ordnungsgemäß in die Graphit-Anode interkalieren. Stattdessen lagern sie sich als metallisches Lithium auf der Anodenoberfläche ab („Lithium-Plating"). Das reduziert die Kapazität permanent und kann interne Kurzschlüsse erzeugen — ein Sicherheitsrisiko.
 

@@ -163,7 +163,7 @@ The BQ25798 uses the TS pin (NTC thermistor) for JEITA-compliant temperature-dep
 
 **Chemistry changes**
 
-A change to a **different battery chemistry**, including to or from `none`, resets the battery and charging configuration: `imax` to 200 mA, MPPT off, `fmax` to 0%, and the user JEITA override off. Capacity returns to the chemistry default (1500 mAh for LiFePO4, otherwise 2000 mAh) and is no longer marked as explicitly set. SOC becomes unknown until a new reference is established. Charge voltage and low-voltage thresholds follow the new chemistry. Set chemistry first, then capacity and charging parameters. Re-selecting the same chemistry and normal reboots preserve valid settings. LEDs, installation altitude and NTC calibration are retained.
+A change to a **different battery profile**, including between `naion1s` and `naion1slt` or to or from `none`, resets the battery and charging configuration: `imax` to 200 mA, MPPT off, `fmax` to 0%, and the user JEITA override off. Capacity returns to the chemistry default (1500 mAh for LiFePO4, otherwise 2000 mAh) and is no longer marked as explicitly set. SOC becomes unknown until a new reference is established. Charge voltage and low-voltage thresholds follow the new profile. Set the profile first, then capacity and charging parameters. Re-selecting the same profile and normal reboots preserve valid settings. LEDs, installation altitude and NTC calibration are retained.
 
 **JEITA override (`set board.jeitaignore`)**
 
@@ -197,7 +197,7 @@ platformio run -e Inhero_MR2_sensor
 ### Get Commands
 ```bash
 get board.bat       # Query current battery type
-                    # Output: liion1s | lifepo1s | lto2s | naion1s | none
+                    # Output: liion1s | lifepo1s | lto2s | naion1s | naion1slt | none
 
 get board.fmax      # Query frost charge behavior
                     # Output: 0% | 20% | 40% | 100%
@@ -297,7 +297,7 @@ get board.jeitaignore  # Query JEITA override state
 ### Set Commands
 ```bash
 set board.bat <type>           # Set battery type
-                               # Options: lto2s | lifepo1s | liion1s | naion1s | none
+                               # Options: lto2s | lifepo1s | liion1s | naion1s | naion1slt | none
                                # none = no battery / unknown (charging disabled)
 
 set board.fmax <behavior>      # Set frost charge behavior

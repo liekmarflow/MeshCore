@@ -39,10 +39,11 @@ Diese Anleitung führt Sie durch die Inbetriebnahme und die wichtigsten CLI-Comm
   - oder set board.bat lifepo1s
   - oder set board.bat lto2s
   - oder set board.bat naion1s
+  - oder set board.bat naion1slt
 - Legt Ladeparameter und Low-Voltage-Schwellen fest.
 - → [FAQ #1](FAQ.md#1-welche-akkuchemie-soll-ich-einsetzen) | [BATTERY_GUIDE.md](BATTERY_GUIDE.md) — Welche Akkuchemie soll ich einsetzen?
 
-Ein Wechsel zu einer **anderen Akkuchemie**, auch nach oder von `none`, setzt die Akku- und Ladekonfiguration zurück: `imax` auf 200 mA, MPPT aus, `fmax` auf 0% und den Benutzer-JEITA-Override aus. Die Kapazität fällt auf den Chemie-Default (1500 mAh bei LiFePO4, sonst 2000 mAh) zurück und gilt nicht mehr als ausdrücklich gesetzt. Der SOC wird ungültig und bleibt bis zu einer neuen Referenz unbekannt. Ladespannung und Low-V-Schwellen folgen der neuen Chemie. Deshalb zuerst die Chemie, danach Kapazität und Ladeparameter setzen. Das erneute Setzen derselben Chemie und normale Neustarts erhalten gültige Einstellungen. LEDs, Aufstellhöhe und NTC-Kalibrierung bleiben erhalten.
+Ein Wechsel zu einem **anderen Akkuprofil**, auch zwischen `naion1s` und `naion1slt` oder zu oder von `none`, setzt die Akku- und Ladekonfiguration zurück: `imax` auf 200 mA, MPPT aus, `fmax` auf 0% und den Benutzer-JEITA-Override aus. Die Kapazität fällt auf den Chemie-Default (1500 mAh bei LiFePO4, sonst 2000 mAh) zurück und gilt nicht mehr als ausdrücklich gesetzt. Der SOC wird ungültig und bleibt bis zu einer neuen Referenz unbekannt. Ladespannung und Low-V-Schwellen folgen dem neuen Profil. Deshalb zuerst das Profil, danach Kapazität und Ladeparameter setzen. Das erneute Setzen desselben Profils und normale Neustarts erhalten gültige Einstellungen. LEDs, Aufstellhöhe und NTC-Kalibrierung bleiben erhalten.
 
 ## 7) Akkukapazität setzen
 - Command: set board.batcap <mAh>
@@ -146,6 +147,9 @@ set board.imax 780       # max. Ladestrom — 3 W Panel ÷ 4,6 V Akkunennspannun
 ```
 
 ### Na-ion 1S (3.1V nominal)
+
+Für das Profil `naion1slt` den ersten Befehl im folgenden Beispiel durch `set board.bat naion1slt` ersetzen. Es unterscheidet sich von `naion1s` ausschließlich durch die Ladeschlussspannung: 3,65 V statt 3,9 V. Alle übrigen Werte bleiben gleich.
+
 ```bash
 set board.bat naion1s    # Chemie: 1S Na-ion (setzt Ladeprofil + Low-V-Schwellen)
 set board.batcap 10000   # Akkukapazität — für die SOC-Berechnung
@@ -218,7 +222,7 @@ get board.conf
 ```
 
 ## Getter-Kurzinfos (alle relevanten Board-Getter)
-- `get board.bat` - Aktueller Akkutyp (liion1s, lifepo1s, lto2s, naion1s, none).
+- `get board.bat` - Aktueller Akkutyp (liion1s, lifepo1s, lto2s, naion1s, naion1slt, none).
 - `get board.fmax` - Aktuelles Frost-Ladeverhalten (0%/20%/40%/100%; N/A immer dann, wenn der JEITA-Override aktiv ist).
 - `get board.imax` - Maximaler Ladestrom in mA.
 - `get board.mppt` - MPPT-Status (0/1).
