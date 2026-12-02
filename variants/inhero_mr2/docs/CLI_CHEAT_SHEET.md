@@ -17,7 +17,10 @@ set board.bat liion1s          # Li-ion 1S (3.7V nominal)
 set board.bat lifepo1s         # LiFePO4 1S (3.2V nominal)
 set board.bat lto2s            # LTO 2S (2x 2.3V nominal)
 set board.bat naion1s          # Na-ion 1S (3.1V nominal)
-set board.bat naion1slt        # Na-ion 1S, 3.65 V charge voltage; otherwise as naion1s
+# naion1slt: frost charging of suitable Na-ion cells; follow the cell's
+# limits for charging temperature, voltage and current. Manual selection,
+# with no automatic temperature-based profile switch.
+set board.bat naion1slt        # 3.65 V instead of 3.90 V; otherwise as naion1s
 set board.bat none             # No battery / unknown (charging disabled)
 
 # Battery capacity (100–100000 mAh)

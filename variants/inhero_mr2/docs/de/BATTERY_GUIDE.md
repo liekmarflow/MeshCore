@@ -146,6 +146,7 @@ Natrium-Ionen-Technologie — die nachhaltige Alternative mit abundanten, nicht-
 
 **Inhero MR2 Besonderheiten:**
 - Ladeschlussspannung: **3,9 V** mit `naion1s` oder **3,65 V** mit `naion1slt`. Alle anderen Profilwerte sind identisch; Auswahl mit `set board.bat <Profil>`.
+- `naion1slt` ist für das Frostladen geeigneter Na-ion-Zellen vorgesehen. Die Auswahl erfolgt manuell mit `set board.bat naion1slt`; es gibt keine automatische temperaturabhängige Profilumschaltung. Die Vorgaben des Zellherstellers zu Ladetemperatur, Spannung und Strom beachten.
 - **Keine JEITA-Überwachung** (`needs_jeita = false`) — die Temperaturüberwachung des Ladereglers ist für diese Chemie abgeschaltet, ein NTC ist zum Laden nicht erforderlich. Das Board setzt für Na-ion also keine untere Ladetemperatur durch; die Zelle muss laut Datenblatt die kälteste Ladetemperatur am Standort abdecken (siehe [Na-ion-Zellen](#na-ion-zellen))
 - Ein NTC ist optional. Ein bestückter NTC wird wie bei jeder anderen Chemie ausgelesen und gemeldet; bei 3,1 V nominal liegen weite Teile der Entladung unter der 3200-mV-Grenze der Erfassung, im reinen Akkubetrieb meldet die Messung dort also `N/A` (siehe [Akkutemperatur-Erfassung](#akkutemperatur-erfassung)). Ohne NTC kommt die Temperatur für das SOC-Derating vom **BME280** auf dem Board
 - `set board.fmax` hat keine Wirkung (zeigt „N/A"), und `set board.jeitaignore` wird abgelehnt mit `Err: This chemistry runs without JEITA (always 1)`

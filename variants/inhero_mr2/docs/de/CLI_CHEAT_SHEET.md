@@ -19,7 +19,10 @@ set board.bat liion1s          # Li-ion 1S (3.7V nominal)
 set board.bat lifepo1s         # LiFePO4 1S (3.2V nominal)
 set board.bat lto2s            # LTO 2S (2x 2.3V nominal)
 set board.bat naion1s          # Na-ion 1S (3.1V nominal)
-set board.bat naion1slt        # Na-ion 1S, Ladeschluss 3,65 V; sonst wie naion1s
+# naion1slt: Frostladen geeigneter Na-ion-Zellen; Zellherstellervorgaben
+# zu Ladetemperatur, Spannung und Strom beachten. Manuelle Auswahl,
+# keine automatische temperaturabhängige Profilumschaltung.
+set board.bat naion1slt        # 3,65 V statt 3,90 V; sonst wie naion1s
 set board.bat none             # Kein Akku / unbekannt (Laden deaktiviert)
 
 # Akkukapazität (100–100000 mAh)

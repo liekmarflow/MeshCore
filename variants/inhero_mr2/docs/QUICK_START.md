@@ -147,7 +147,7 @@ set board.imax 780       # max charge current — 3 W panel ÷ 4.6 V nominal bat
 
 ### Na-ion 1S (3.1V nominal)
 
-For the `naion1slt` profile, replace the first command below with `set board.bat naion1slt`. It differs from `naion1s` only in charge voltage: 3.65 V instead of 3.9 V. All other values are identical.
+For the `naion1slt` profile, replace the first command below with `set board.bat naion1slt`. It differs from `naion1s` only in charge voltage: 3.65 V instead of 3.9 V. All other values are identical. This profile is intended for frost charging of suitable Na-ion cells; follow the cell manufacturer's limits for charging temperature, voltage and current. Selection is manual, with no automatic temperature-based profile switch.
 
 ```bash
 set board.bat naion1s    # chemistry: 1S Na-ion (sets charge profile + low-V thresholds)

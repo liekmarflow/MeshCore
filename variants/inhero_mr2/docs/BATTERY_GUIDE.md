@@ -146,6 +146,7 @@ Sodium-ion technology — the sustainable alternative using abundant, non-critic
 
 **Inhero MR2 specifics:**
 - Charge voltage: **3.9 V** with `naion1s` or **3.65 V** with `naion1slt`. All other profile values are identical; select with `set board.bat <profile>`.
+- `naion1slt` is intended for frost charging of suitable Na-ion cells. Select it manually with `set board.bat naion1slt`; there is no automatic temperature-based profile switch. Follow the cell manufacturer's limits for charging temperature, voltage and current.
 - **No JEITA supervision** (`needs_jeita = false`) — the charger's temperature guard is off for this chemistry, so no NTC is required for charging. The board therefore enforces no lower charge temperature for Na-ion; choose a cell whose datasheet covers the coldest charging temperature at the site (see [Na-ion Cells](#na-ion-cells))
 - An NTC is optional. A fitted one is read and reported like on any other chemistry; at 3.1 V nominal much of the discharge sits below the 3200 mV sensing bar, so on battery alone the reading is often `N/A` (see [Battery Temperature Sensing](#battery-temperature-sensing)). Without one, the temperature for SOC derating comes from the **BME280** on the board
 - `set board.fmax` has no effect (shown as "N/A"), and `set board.jeitaignore` is refused with `Err: This chemistry runs without JEITA (always 1)`

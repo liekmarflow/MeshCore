@@ -148,7 +148,7 @@ set board.imax 780       # max. Ladestrom — 3 W Panel ÷ 4,6 V Akkunennspannun
 
 ### Na-ion 1S (3.1V nominal)
 
-Für das Profil `naion1slt` den ersten Befehl im folgenden Beispiel durch `set board.bat naion1slt` ersetzen. Es unterscheidet sich von `naion1s` ausschließlich durch die Ladeschlussspannung: 3,65 V statt 3,9 V. Alle übrigen Werte bleiben gleich.
+Für das Profil `naion1slt` den ersten Befehl im folgenden Beispiel durch `set board.bat naion1slt` ersetzen. Es unterscheidet sich von `naion1s` ausschließlich durch die Ladeschlussspannung: 3,65 V statt 3,9 V. Alle übrigen Werte bleiben gleich. Das Profil ist für das Frostladen geeigneter Na-ion-Zellen vorgesehen; die Vorgaben des Zellherstellers zu Ladetemperatur, Spannung und Strom beachten. Die Auswahl erfolgt manuell, ohne automatische temperaturabhängige Profilumschaltung.
 
 ```bash
 set board.bat naion1s    # Chemie: 1S Na-ion (setzt Ladeprofil + Low-V-Schwellen)
