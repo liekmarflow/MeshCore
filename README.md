@@ -65,7 +65,7 @@ appears after a double tap on the reset button. See
 
 ## Relation to upstream
 
-- The current MR2 release is based on **MeshCore v1.18.0**, with the MR2
+- The current MR2 release is based on **MeshCore v1.19.0**, with the MR2
   board-loop, CLI and sensor-manager integration shared with PR #3132.
 - This fork tracks selected upstream changes manually; it is **not** a
   rolling mirror. The MR2 variant lives in `variants/inhero_mr2/` and
